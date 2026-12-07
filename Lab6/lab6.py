@@ -3,7 +3,7 @@ from enum import Enum, auto
 from dataclasses import dataclass, field
 from typing import Optional
 
-#  TOKEN TYPES
+#TOKEN TYPES
 
 class TokenType(Enum):
     NUMBER     = auto()
@@ -160,22 +160,6 @@ class ProgramNode:
     statements: list
 
 class Parser:
-    """
-    Recursive-descent parser.
-
-    Grammar:
-        program    → statement* EOF
-        statement  → assign | print | if | while | expr SEMICOLON
-        assign     → IDENT = expr SEMICOLON
-        print      → print expr SEMICOLON
-        if         → if expr { program } (else { program })?
-        while      → while expr { program }
-        expr       → comparison
-        comparison → addition ((== | != | < | > | <= | >=) addition)*
-        addition   → term ((+ | -) term)*
-        term       → factor ((* | /) factor)*
-        factor     → NUMBER | STRING | IDENT | ( expr ) | - factor
-    """
 
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
